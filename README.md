@@ -46,8 +46,15 @@ files, so two runs on the same data produce identical orders.
 
 | Run | Net PnL | Trades | Max drawdown | Fees |
 | --- | ------- | ------ | ------------ | ---- |
-| 1 | _see grade log_ | _see grade log_ | _see grade log_ | _see grade log_ |
-| 2 | _see grade log_ | _see grade log_ | _see grade log_ | _see grade log_ |
+| 1 | +$10.756290 | 47 | 1.0743% | $4.256851 |
+| 2 | +$10.756290 | 47 | 1.0743% | $4.256851 |
+
+Both runs byte-identical (`action_log_sha256`
+`bd39b1ac110542901f6c593386fa712f4d00625ee5f7c5bab8621ed148e9600b`,
+`result_sha256`
+`b866ee97a5bb8998c0a6be75b885285f46e8ae3bb4bddb3cec64fcbffde23935`);
+guardrails met (47 trades ≥ 20, max drawdown 1.07% ≤ 25%), 0 rejected orders,
+win rate 0.500, Sharpe 0.0272. Net PnL at 2x fees: +$6.506000.
 
 Research simulation (Python, same fill model as `RULES.txt`) predicted
 +$10.73 net PnL, 47 trades, 0.98% max drawdown, ~$5 fees on the dev window.
